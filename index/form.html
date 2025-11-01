@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Navigation Bar</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+   
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-bar">
+      <div class="logo">
+        <h1>Logo</h1>
+      </div>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Service</a></li>
+        <li><a href="#">Product</a></li>
+      </ul>
+      <div class="hamburger-menu">
+        <i class="fa fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEARCH BAR CENTERED -->
+<!-- SEARCH BAR CENTERED -->
+<section>
+  <form class="search-bar" onsubmit="handleSearch(event)">
+    <input type="text" id="searchInput" placeholder="Search...">
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+
+  <script>
+    const hamburger = document.querySelector('.hamburger-menu');
+    const navBar = document.querySelector('.nav-bar ul');
+    
+    hamburger.addEventListener('click', () => {
+      navBar.classList.toggle('show');
+    });
+
+
+     async function handleSearch(event) {
+    event.preventDefault();
+    const query = document.getElementById("searchInput").value;
+
+    const res = await fetch(`http://localhost:5000/search?q=${encodeURIComponent(query)}`);
+    const data = await res.json();
+
+    const resultsDiv = document.getElementById("results");
+    resultsDiv.innerHTML = "";
+
+    if (data.length > 0) {
+      data.forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("item");
+        div.innerHTML = `<strong>${item.name}</strong><br>${item.description}`;
+        resultsDiv.appendChild(div);
+      });
+    } else {
+      resultsDiv.innerHTML = "<p>No results found.</p>";
+    }
+  }
+
+    
+  </script>
+</body>
+</html>
+<!--echo "# index" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/phaichanthea/index.git
+git push -u origin main  -->
+
